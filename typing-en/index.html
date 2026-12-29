@@ -498,7 +498,9 @@ footer a:hover{text-decoration:underline}
     .wpm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
   @media (max-width:480px){
-    .wpm-stat{padding:10px 4px}
+    .wpm-stats{grid-template-columns:minmax(0,1fr);gap:6px}
+    .wpm-stat{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;padding:8px 14px}
+    .wpm-stat .label{margin-bottom:0;white-space:nowrap}
     .wpm-stat .value{font-size:clamp(.75rem,4.2vw,1.5rem)}
   }
 </style>
