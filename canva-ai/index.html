@@ -386,11 +386,11 @@ canvas{display:block;width:100%;height:auto;touch-action:none}
 
   <!-- STAGE NAV -->
   <div class="stage-nav">
-    <div class="stage-pill active" onclick="scrollTo('sec1',this)">STAGE 1 · 魔法媒體</div>
-    <div class="stage-pill" onclick="scrollTo('sec2',this)">STAGE 2 · 文字生成圖片</div>
-    <div class="stage-pill" onclick="scrollTo('sec3',this)">STAGE 3 · 提示詞技巧</div>
-    <div class="stage-pill" onclick="scrollTo('sec4',this)">STAGE 4 · 文字生成影片</div>
-    <div class="stage-pill" onclick="scrollTo('sec5',this)">STAGE 5 · 其他 AI 工具</div>
+    <div class="stage-pill active" onclick="goToStage('sec1',this)">STAGE 1 · 魔法媒體</div>
+    <div class="stage-pill" onclick="goToStage('sec2',this)">STAGE 2 · 文字生成圖片</div>
+    <div class="stage-pill" onclick="goToStage('sec3',this)">STAGE 3 · 提示詞技巧</div>
+    <div class="stage-pill" onclick="goToStage('sec4',this)">STAGE 4 · 文字生成影片</div>
+    <div class="stage-pill" onclick="goToStage('sec5',this)">STAGE 5 · 其他 AI 工具</div>
   </div>
 
   <!-- ===== STAGE 1: Magic Media 簡介 ===== -->
@@ -1057,8 +1057,12 @@ function checkTeacher(){
 }
 
 // ===================== STAGE NAV =====================
-function scrollTo(id, el){
-  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+// 不要取名 scrollTo：會和瀏覽器內建的功能撞名，按鈕點了沒反應
+function goToStage(id, el){
+  const sec = document.getElementById(id), header = document.querySelector('.site-header');
+  // 電腦版頁首會黏在上面，要多留頁首的高度，標題才不會被蓋住
+  sec.style.scrollMarginTop = (getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0) + 16 + 'px';
+  sec.scrollIntoView({behavior:'smooth',block:'start'});
   document.querySelectorAll('.stage-pill').forEach(p=>p.classList.remove('active'));
   el.classList.add('active');
 }
