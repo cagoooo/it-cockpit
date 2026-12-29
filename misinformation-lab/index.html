@@ -64,5 +64,6 @@ const motionKey='misinformation-reduce-motion';function setMotion(on){document.b
 let pool=[],signature='';const dlg=$('picker-dialog');function getRange(){const min=Number($('pick-min').value),max=Number($('pick-max').value);if(!Number.isInteger(min)||!Number.isInteger(max)||min<1||max>999||min>max){$('picked-number').textContent='請輸入 1–999 且起點不大於終點';return null;}return{min,max};}function resetPool(){const r=getRange();if(!r)return;pool=Array.from({length:r.max-r.min+1},(_,i)=>r.min+i);signature=r.min+':'+r.max;$('picked-number').textContent='準備抽號';$('pick-remaining').textContent='剩餘 '+pool.length+' 位';}$('picker-open').addEventListener('click',()=>{if(!pool.length)resetPool();dlg.showModal();});$('picker-close').addEventListener('click',()=>dlg.close());$('pick-reset').addEventListener('click',resetPool);$('pick-next').addEventListener('click',()=>{const r=getRange();if(!r)return;if(signature!==r.min+':'+r.max)resetPool();if(!pool.length){$('picked-number').textContent='已全部抽完';return;}const i=Math.floor(Math.random()*pool.length);$('picked-number').textContent='抽到 '+pool.splice(i,1)[0]+' 號';$('pick-remaining').textContent='剩餘 '+pool.length+' 位';});
 })();
 </script>
+<script src="../assets/go-top.js?v=1" data-avoid=".tools"></script>
 </body>
 </html>

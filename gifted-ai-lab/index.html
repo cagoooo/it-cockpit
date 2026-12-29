@@ -471,5 +471,6 @@ const challenges=['找一個不一樣的例子，看看目前的規則會不會�
 $('#challengePick').onclick=()=>{$('#challengeText').textContent=challenges[Math.floor(Math.random()*challenges.length)];};
 renderVisualPicker();renderSlidePicker();renderLessonVideoPicker();renderAnnual();const hashWeek=(location.hash.match(/week-(\d+)/)||[])[1];selectWeek(hashWeek||3,{updateHash:false});setMode(hashWeek?'teacher':'annual');showTime();
 </script>
+<script src="../assets/go-top.js?v=1" data-avoid="#toolToggle" data-z="29"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "release": "2026.08.29-lesson-videos-v2",
-  "generated_at": "2026-12-29T14:31:56.931Z",
+  "generated_at": "2026-12-29T14:38:04.301Z",
   "formal_plan": {
     "teacher": "阿凱老師",
     "school": "桃園市龍潭區石門國民小學",
@@ -216,8 +216,8 @@
   "files": [
     {
       "file": "index.html",
-      "sha256": "535a7c4b05f920eab43ee17f2ddf8ea727bd3bde7f43605656dc1e51a108da0b",
-      "bytes": 61074,
+      "sha256": "ef471cec7c94c00722d8cf4c75816871ed974364352902a91cd0cc7a54d1c49f",
+      "bytes": 61159,
       "scope": "core"
     },
     {
