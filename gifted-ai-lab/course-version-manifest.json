@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "release": "2026.08.29-lesson-videos-v2",
-  "generated_at": "2026-09-24T09:16:19.121Z",
+  "generated_at": "2026-12-29T11:37:03.904Z",
   "formal_plan": {
     "teacher": "阿凱老師",
     "school": "桃園市龍潭區石門國民小學",
@@ -216,8 +216,8 @@
   "files": [
     {
       "file": "index.html",
-      "sha256": "62197e7d73d2e18c6d8073dd89123b2d65c100b2f4e420add5ec716d23f51402",
-      "bytes": 54007,
+      "sha256": "0604c3bdaf5f0c8851377c71d51288d6fd0ba6dd33eed86857c8680b6bb04967",
+      "bytes": 60865,
       "scope": "core"
     },
     {
@@ -235,7 +235,7 @@
     {
       "file": "week-cockpit.js",
       "sha256": "dbca5197f14cab64fdd8ef600ac0c86caaa96b159595e61e3ae06509b7398a1d",
-      "bytes": 24935,
+      "bytes": 24834,
       "scope": "core"
     },
     {

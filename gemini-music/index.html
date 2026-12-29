@@ -38,6 +38,8 @@ body{
 
 /* ===================== CSS VARS (pixel-game) ===================== */
 :root{
+  --maxw:88rem;--gutter:clamp(16px,3vw,40px);
+  --ft-bg:linear-gradient(180deg,#1a1a3e,#0d0d2b);--ft-line:var(--c1);--ft-text:var(--text);--ft-dim:var(--dim);--ft-accent:var(--c2);--ft-chip:rgba(255,255,255,.05);--ft-edge:rgba(255,255,255,.22);
   --bg:#0d0d2b;
   --surface:#1a1a3e;
   --panel:#252552;
@@ -47,7 +49,7 @@ body{
   --c4:#69ff47;
   --c5:#bb86fc;
   --text:#e8e4f8;
-  --dim:#7070a0;
+  --dim:#a6a6d2;
   --border:2px solid rgba(255,255,255,0.12);
   --pixel-shadow:4px 4px 0 #000;
   --glow-c1:0 0 12px rgba(0,229,255,0.5);
@@ -56,7 +58,7 @@ body{
 }
 
 /* ===================== LAYOUT ===================== */
-.container{max-width:1400px;margin:0 auto;padding:24px;}
+.container{max-width:var(--maxw);margin:0 auto;padding:24px var(--gutter);}
 
 /* ===================== STICKY HEADER ===================== */
 .site-header{
@@ -67,16 +69,16 @@ body{
   padding:12px 0;
 }
 .header-inner{
-  max-width:1400px;margin:0 auto;padding:0 24px;
+  max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   flex-wrap:wrap;
 }
 .header-left{}
-.home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid var(--c2);background:transparent;color:var(--c2);text-decoration:none;font-family:'Press Start 2P',monospace;font-size:0.55rem;letter-spacing:1px;transition:.2s;white-space:nowrap;box-shadow:var(--pixel-shadow)}
+.home-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid var(--c2);background:transparent;color:var(--c2);text-decoration:none;font-family:'Press Start 2P',monospace;font-size:.8rem;letter-spacing:1px;transition:.2s;white-space:nowrap;box-shadow:var(--pixel-shadow)}
 .home-btn:hover{background:var(--c2);color:var(--bg);transform:translate(-1px,-1px)}
 .header-badge{
   font-family:'Press Start 2P',monospace;
-  font-size:0.55rem;
+  font-size:.8rem;
   color:var(--c2);
   background:var(--surface);
   border:2px solid var(--c2);
@@ -91,12 +93,12 @@ body{
   text-shadow:0 0 16px rgba(0,229,255,0.6);
   line-height:1.3;
 }
-.header-sub{font-size:0.9rem;color:var(--dim);margin-top:2px;}
+.header-sub{font-size:.95rem;color:var(--dim);margin-top:2px;}
 
 /* progress bar */
 .progress-wrap{flex:1;min-width:200px;max-width:400px;}
 .progress-label{
-  font-size:0.8rem;color:var(--dim);
+  font-size:.88rem;color:var(--dim);
   display:flex;justify-content:space-between;margin-bottom:4px;
 }
 .progress-bar-bg{
@@ -116,7 +118,7 @@ body{
 }
 .mode-btn{
   font-family:'Noto Sans TC',sans-serif;
-  font-size:0.85rem;
+  font-size:.92rem;
   padding:6px 16px;
   border:2px solid var(--dim);
   background:transparent;
@@ -152,7 +154,7 @@ body{
   text-shadow:0 0 20px rgba(0,229,255,0.5);
   margin-bottom:8px;
 }
-.hero-desc{font-size:1rem;color:var(--text);max-width:700px;margin-bottom:20px;}
+.hero-desc{font-size:1rem;color:var(--text);max-width:46em;margin-bottom:20px;}
 
 /* objectives */
 .obj-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
@@ -174,7 +176,7 @@ body{
 /* stage nav pills */
 .stage-nav{display:flex;flex-wrap:wrap;gap:8px;}
 .stage-pill{
-  font-size:0.9rem;padding:9px 20px;
+  font-size:.95rem;padding:9px 20px;
   background:var(--surface);
   border:2px solid var(--dim);
   color:var(--dim);
@@ -190,7 +192,7 @@ body{
 
 /* ===================== STAGE SECTION ===================== */
 .level-section{
-  margin-bottom:36px;
+  margin-bottom:36px;scroll-margin-top:130px;
   border:var(--border);
   border-top:4px solid var(--c1);
   background:var(--surface);
@@ -216,7 +218,7 @@ body{
 
 .stage-badge{
   font-family:'Press Start 2P',monospace;
-  font-size:0.55rem;
+  font-size:.8rem;
   background:var(--c1);color:#000;
   padding:7px 12px;
   white-space:nowrap;
@@ -258,7 +260,7 @@ body{
 .step-num{
   min-width:34px;height:34px;
   background:var(--c1);color:#000;
-  font-weight:900;font-size:0.9rem;
+  font-weight:900;font-size:.95rem;
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;
   box-shadow:var(--pixel-shadow);
@@ -297,7 +299,7 @@ body{
   box-shadow:var(--pixel-shadow);
 }
 .canvas-section h4{font-size:1rem;color:var(--c4);margin-bottom:12px;font-weight:700;}
-.canvas-hint{font-size:0.9rem;color:var(--dim);margin-bottom:12px;}
+.canvas-hint{font-size:.95rem;color:var(--dim);margin-bottom:12px;}
 canvas{
   width:100%;
   border:2px solid rgba(255,255,255,0.12);
@@ -310,7 +312,7 @@ canvas{
 /* lyrics composer */
 .lyric-builder{display:flex;flex-direction:column;gap:10px;}
 .lyric-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-.lyric-row label{font-size:0.9rem;color:var(--dim);min-width:70px;}
+.lyric-row label{font-size:.95rem;color:var(--dim);min-width:70px;}
 .lyric-select,.lyric-input{
   font-family:'Noto Sans TC',sans-serif;
   font-size:0.95rem;
@@ -410,7 +412,7 @@ canvas{
   box-shadow:var(--pixel-shadow);
 }
 .project-section h3{font-size:1.3rem;font-weight:900;color:var(--c2);margin-bottom:16px;}
-.task-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.task-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:16px;}
 .task-card{
   background:var(--panel);
   border:2px solid var(--dim);
@@ -419,10 +421,10 @@ canvas{
 }
 .task-card .task-num{
   font-family:'Press Start 2P',monospace;
-  font-size:0.5rem;color:var(--c2);margin-bottom:8px;
+  font-size:.8rem;color:var(--c2);margin-bottom:8px;
 }
 .task-card h4{font-size:0.95rem;font-weight:700;margin-bottom:6px;}
-.task-card p{font-size:0.9rem;color:var(--dim);}
+.task-card p{font-size:.95rem;color:var(--dim);}
 
 /* ===================== NLM RESOURCE ===================== */
 .nb-section{
@@ -433,7 +435,7 @@ canvas{
   box-shadow:var(--pixel-shadow);
 }
 .nb-section h3{font-size:1.3rem;font-weight:900;color:var(--c5);margin-bottom:20px;}
-.nb-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:28px;}
+.nb-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px;margin-bottom:28px;}
 .nb-card{
   background:var(--panel);
   border:2px solid var(--c5);
@@ -444,8 +446,8 @@ canvas{
 .nb-card:hover{transform:translate(-2px,-2px);}
 .nb-card .nb-icon{font-size:1.5rem;margin-bottom:8px;}
 .nb-card h4{font-size:0.95rem;font-weight:700;margin-bottom:6px;color:var(--c5);}
-.nb-card p{font-size:0.9rem;color:var(--dim);}
-.nb-card a{color:var(--c1);font-size:0.9rem;}
+.nb-card p{font-size:.95rem;color:var(--dim);}
+.nb-card a{color:var(--c1);font-size:.95rem;}
 
 /* FAQ */
 .faq-section{margin-top:20px;}
@@ -489,7 +491,7 @@ canvas{
   padding:40px;
   text-align:center;
   color:var(--dim);
-  font-size:0.9rem;
+  font-size:.95rem;
 }
 
 /* ===================== FLOATING TOOLS ===================== */
@@ -531,7 +533,7 @@ canvas{
 .timer-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
 .t-btn{
   font-family:'Noto Sans TC',sans-serif;
-  font-size:0.85rem;
+  font-size:.92rem;
   padding:6px 14px;
   background:var(--surface);border:2px solid var(--c1);
   color:var(--c1);cursor:pointer;
@@ -567,7 +569,7 @@ canvas{
   box-shadow:2px 2px 0 #000;
 }
 .color-dot.selected{border-color:#fff;box-shadow:0 0 8px rgba(255,255,255,0.6);}
-.slide-fs-btn{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.8);color:var(--c1);border:2px solid var(--c1);padding:6px 14px;cursor:pointer;font-size:.85rem;font-weight:700;z-index:5;font-family:inherit}
+.slide-fs-btn{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.8);color:var(--c1);border:2px solid var(--c1);padding:6px 14px;cursor:pointer;font-size:.92rem;font-weight:700;z-index:5;font-family:inherit}
 .slide-fs-btn:hover{background:var(--c1);color:#000}
 .slide-fs{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1000;display:none;align-items:center;justify-content:center}
 .slide-fs.show{display:flex}
@@ -576,7 +578,7 @@ canvas{
 .slide-fs-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:none;width:56px;height:56px;font-size:2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;transition:.2s}
 .slide-fs-nav:hover{background:rgba(255,255,255,.28)}
 .slide-fs-nav.prev{left:20px}.slide-fs-nav.next{right:20px}
-.slide-fs-counter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;padding:6px 14px;font-size:.85rem}
+.slide-fs-counter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#fff;padding:6px 14px;font-size:.92rem}
 .draw-toggle{
   position:fixed;left:12px;bottom:12px;
   z-index:300;
@@ -594,19 +596,106 @@ canvas{
 .lecture-cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--c1)}
 .lecture-cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--c1)}
 .lecture-cta .cta-tag{display:inline-block;font-family:'Press Start 2P',monospace;
-  font-size:.55rem;letter-spacing:.15em;background:var(--bg);color:var(--c2);
+  font-size:.8rem;letter-spacing:.15em;background:var(--bg);color:var(--c2);
   padding:3px 8px;margin-bottom:8px}
 .lecture-cta .cta-title{display:block;font-size:1.3rem;font-weight:900;
   margin-bottom:4px;font-family:'Noto Sans TC',sans-serif}
-.lecture-cta .cta-sub{display:block;font-size:.85rem;opacity:.9;line-height:1.5;
+.lecture-cta .cta-sub{display:block;font-size:.92rem;opacity:.9;line-height:1.5;
   font-family:'Noto Sans TC',sans-serif}
 
-/* ===================== FOOTER ===================== */
-.site-footer{
-  text-align:center;padding:24px;
-  color:var(--dim);font-size:0.85rem;
-  border-top:1px solid rgba(255,255,255,0.08);
-}
+  /* ===================== FOOTER ===================== */
+  .site-footer{margin-top:56px;padding:0 0 26px;text-align:left;background:var(--ft-bg);border-top:4px solid var(--ft-line);color:var(--ft-text);font-size:1rem;line-height:1.6}
+  .footer-inner,.footer-bottom{max-width:var(--maxw);margin:0 auto;padding-left:var(--gutter);padding-right:calc(var(--gutter) + 62px)}
+  .footer-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-top:34px;padding-bottom:28px}
+  .footer-brand{display:flex;gap:16px;align-items:center}
+  .footer-brand img{width:3.2rem;height:3.2rem;border-radius:12px;flex:none}
+  .footer-brand strong{display:block;font-size:1.2rem;line-height:1.4;color:var(--ft-accent)}
+  .footer-brand span{font-size:.95rem;color:var(--ft-dim)}
+  .footer-points{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  .footer-points li{display:flex;gap:12px;align-items:flex-start}
+  .fp-icon{flex:none;width:2.5rem;height:2.5rem;display:grid;place-items:center;font-size:1.25rem;border-radius:10px;background:var(--ft-chip);border:1px solid var(--ft-edge)}
+  .footer-points strong{display:block;font-size:1rem;line-height:1.5}
+  .footer-points small{display:block;font-size:.92rem;color:var(--ft-dim)}
+  .footer-links{display:flex;flex-wrap:wrap;gap:10px}
+  .footer-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--ft-edge);border-radius:999px;background:var(--ft-chip);color:var(--ft-text);text-decoration:none;font-size:.95rem;font-weight:700}
+  .footer-link:hover{border-color:var(--ft-accent);color:var(--ft-accent)}
+  .footer-bottom{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+  .site-footer .site-credit{margin:0;padding:0;border:0;font-size:.95rem;color:var(--ft-dim);text-align:left}
+  .site-credit__heart{display:inline-block;margin:0 2px}
+  .site-footer .site-credit__author{color:var(--ft-text);font-weight:700;text-decoration:none;border-bottom:1px dotted currentColor}
+  .site-footer .site-credit__author:hover{color:var(--ft-accent)}
+  .footer-tag{margin:0;padding:4px 14px;border:1px solid var(--ft-edge);border-radius:999px;background:var(--ft-chip);font-size:.88rem;color:var(--ft-dim)}
+  @media (min-width:700px){.footer-points{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (min-width:1100px){
+    .footer-inner,.footer-bottom{padding-right:var(--gutter)}
+    .footer-inner{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+    .footer-points{grid-column:1/-1;grid-row:2;gap:28px}
+    .footer-links{justify-content:flex-end}
+  }
+  @media (max-width:699px){.footer-dot{display:none}.footer-school{display:block}}
+  @media print{.site-footer{display:none}}
+
+  /* 根字級只在螢幕上跟著寬度放大，列印不受影響；rem 全部一起長大 */
+  @media screen and (min-width:1440px){html{font-size:19px}}
+  @media screen and (min-width:1700px){html{font-size:21px}}
+  @media screen and (min-width:2200px){html{font-size:24px}}
+
+  .slide-img{display:block;width:100%;height:auto;max-height:min(78vh,50rem);object-fit:contain}
+  .slide-dot{width:2.2rem;height:2.2rem;font-size:.9rem;cursor:pointer}
+  .video-frame{position:relative;width:min(100%,calc(78vh * 16 / 9));margin:0 auto;aspect-ratio:16/9}
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  @media (max-width:1279px){
+    /* 標題列會折成兩三行，不要固定在上面擋住內容 */
+    .site-header{position:static}
+    .level-section{scroll-margin-top:12px}
+  }
+  @media (max-width:600px){
+    .hero,.project-section,.nb-section,.video-section,.slide-section{padding:24px 16px!important}
+    /* 關卡標籤自己一行，標題才有寬度 */
+    .section-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding:16px}
+    .section-header .stage-badge{grid-column:1/-1;justify-self:start}
+    .section-body{padding:16px 12px}
+    .steps-card,.canvas-section,.quiz-section{padding:16px 14px}
+  }
+  @media screen and (min-width:1100px){
+    /* 左右各留 84px，剛好放得下角落的浮動工具，不會蓋到內容 */
+    :root{--gutter:84px}
+    .header-left{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:4px;align-items:center;justify-content:start}
+    .header-left .home-btn,.header-left .header-badge{margin:0!important;justify-content:center;text-align:center}
+    .header-left .home-btn{grid-area:1/1}.header-left .header-badge{grid-area:2/1}
+    .progress-wrap{min-width:120px}
+    .header-left .header-title{grid-area:1/2}.header-left .header-sub{grid-area:2/2;margin:0}
+    .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:clamp(36px,4vw,72px);padding:44px 44px;align-items:start}
+    .hero>*{grid-column:1}
+    .hero-title{font-size:2.5rem;line-height:1.35;margin-bottom:12px}
+    .hero-desc{font-size:1.15rem;max-width:none}
+    .obj-chip{font-size:1.02rem}
+    .hero .stage-nav{grid-column:2;grid-row:1/5;flex-direction:column;flex-wrap:nowrap;gap:12px;align-self:center}
+    .hero .stage-pill{font-size:1.1rem;padding:14px 22px;color:var(--text)}
+    .hero .lecture-cta{margin:4px 0 0}
+    .section-header{padding:22px 30px}
+    .section-title{font-size:1.55rem}
+    .section-sub{font-size:1.05rem}
+    /* 步驟和互動練習左右並排，圖表與評量跨滿整列 */
+    .section-body:not(.collapsed){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:28px 30px}
+    .section-body>*{grid-column:1/-1;min-width:0;margin-bottom:0}
+    .section-body>.steps-card,.section-body>.canvas-section{grid-column:auto}
+    .teacher-note{margin-bottom:0}
+    .steps-card,.canvas-section,.quiz-section{padding:24px 28px}
+    .steps-card h4,.canvas-section h4,.quiz-section h4,.faq-section h4{font-size:1.15rem}
+    .quiz-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3vw,52px)}
+    .quiz-section.three{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,2vw,36px)}
+    .quiz-section h4{grid-column:1/-1}
+    .quiz-item{margin-bottom:0}
+    .project-section h3,.nb-section h3,.video-section h3,.slide-section h3{font-size:1.55rem!important}
+    .task-steps{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .task-card{padding:20px}
+    .task-card h4,.nb-card h4{font-size:1.08rem}
+    .nb-card{padding:24px}
+    .faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3vw,52px);align-items:start}
+  }
+  @media (hover:none){.obj-chip:hover,.nb-card:hover,.lecture-cta:hover{transform:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script>
   // ─────────────────────────────────────────────────────────────
@@ -670,7 +759,7 @@ canvas{
 <!-- ===== HERO ===== -->
 <div class="container">
 <div class="hero">
-  <div class="hero-title">今天，你要成為 AI 音樂創作師！</div>
+  <h1 class="hero-title">今天，你要成為 AI 音樂創作師！</h1>
   <div class="hero-desc">
     用 Gemini 寫出你的畢業歌詞、讓 AI 幫你譜出 30 秒的專屬音樂，再放進 Canva 做成感人的畢業影片——全部你自己完成！
   </div>
@@ -719,7 +808,7 @@ canvas{
 
     <!-- 資訊圖表 -->
     <div class="infographic-wrap">
-      <img data-fallback-src="assets/01_畢業歌詞創作指南.jpg" src="./assets/01_畢業歌詞創作指南.webp" alt="STAGE 1 提示詞工程資訊圖表" loading="lazy" decoding="async">
+      <img width="1600" height="900" data-fallback-src="assets/01_畢業歌詞創作指南.jpg" src="./assets/01_畢業歌詞創作指南.webp" alt="STAGE 1 提示詞工程資訊圖表" loading="lazy" decoding="async">
     </div>
 
     <!-- 步驟說明 -->
@@ -875,7 +964,7 @@ canvas{
 
     <!-- 資訊圖表 -->
     <div class="infographic-wrap">
-      <img data-fallback-src="assets/02_圖片引導音樂風格.jpg" src="./assets/02_圖片引導音樂風格.webp" alt="STAGE 2 圖片引導音樂風格資訊圖表" loading="lazy" decoding="async">
+      <img width="1600" height="900" data-fallback-src="assets/02_圖片引導音樂風格.jpg" src="./assets/02_圖片引導音樂風格.webp" alt="STAGE 2 圖片引導音樂風格資訊圖表" loading="lazy" decoding="async">
     </div>
 
     <!-- 步驟 -->
@@ -949,7 +1038,7 @@ canvas{
 
     <!-- 資訊圖表 -->
     <div class="infographic-wrap">
-      <img data-fallback-src="assets/03_Gemini生成音樂步驟.jpg" src="./assets/03_Gemini生成音樂步驟.webp" alt="STAGE 3 Gemini生成音樂步驟資訊圖表" loading="lazy" decoding="async">
+      <img width="1600" height="900" data-fallback-src="assets/03_Gemini生成音樂步驟.jpg" src="./assets/03_Gemini生成音樂步驟.webp" alt="STAGE 3 Gemini生成音樂步驟資訊圖表" loading="lazy" decoding="async">
     </div>
 
     <!-- 步驟 -->
@@ -975,7 +1064,7 @@ canvas{
     </div>
 
     <!-- 評量 -->
-    <div class="quiz-section">
+    <div class="quiz-section three">
       <h4>⭐ 關卡評量</h4>
       <div class="quiz-item" id="q3-1">
         <div class="quiz-q">1. 使用免費版 Gemini 生成音樂，每次最多可以生成幾秒的音樂？</div>
@@ -1034,7 +1123,7 @@ canvas{
 
     <!-- 資訊圖表 -->
     <div class="infographic-wrap">
-      <img data-fallback-src="assets/04_Canva影片串接.jpg" src="./assets/04_Canva影片串接.webp" alt="STAGE 4 Canva影片串接資訊圖表" loading="lazy" decoding="async">
+      <img width="1600" height="900" data-fallback-src="assets/04_Canva影片串接.jpg" src="./assets/04_Canva影片串接.webp" alt="STAGE 4 Canva影片串接資訊圖表" loading="lazy" decoding="async">
     </div>
 
     <!-- 步驟 -->
@@ -1113,7 +1202,7 @@ canvas{
 
     <!-- 資訊圖表 -->
     <div class="infographic-wrap">
-      <img data-fallback-src="assets/05_AI倫理著作權.jpg" src="./assets/05_AI倫理著作權.webp" alt="STAGE 5 AI倫理著作權資訊圖表" loading="lazy" decoding="async">
+      <img width="1600" height="900" data-fallback-src="assets/05_AI倫理著作權.jpg" src="./assets/05_AI倫理著作權.webp" alt="STAGE 5 AI倫理著作權資訊圖表" loading="lazy" decoding="async">
     </div>
 
     <!-- 步驟 -->
@@ -1140,7 +1229,7 @@ canvas{
           <button class="pixel-btn c3" onclick="ethicsAnswer(false)" style="background:var(--c3);">不行</button>
         </div>
         <div id="ethics-result" style="margin-top:12px;font-size:0.95rem;color:var(--c4);min-height:30px;font-weight:700;"></div>
-        <div style="margin-top:8px;font-size:0.9rem;color:var(--dim);">分數：<span id="ethics-score">0</span> / <span id="ethics-total">0</span></div>
+        <div style="margin-top:8px;font-size:.95rem;color:var(--dim);">分數：<span id="ethics-score">0</span> / <span id="ethics-total">0</span></div>
       </div>
     </div>
 
@@ -1174,11 +1263,11 @@ canvas{
 <!-- ======================================================= -->
 <!-- 授課簡報輪播 -->
 <!-- ======================================================= -->
-<div style="background:var(--surface);border:var(--border);border-top:4px solid var(--c1);padding:28px 32px;margin-bottom:28px;box-shadow:var(--pixel-shadow);">
+<div class="slide-section" style="background:var(--surface);border:var(--border);border-top:4px solid var(--c1);padding:28px 32px;margin-bottom:28px;box-shadow:var(--pixel-shadow);">
   <h3 style="font-size:1.3rem;font-weight:900;color:var(--c1);margin-bottom:16px;">授課簡報（阿凱老師版）</h3>
   <div style="position:relative;background:#111128;border:2px solid var(--panel);">
     <img id="slide-img" data-fallback-src="assets/slide_01.jpg" src="./assets/slide_01.webp" alt="投影片 1" loading="lazy"
-      style="width:100%;height:auto;display:block;max-height:600px;object-fit:contain;" decoding="async">
+      class="slide-img" decoding="async">
     <button class="slide-fs-btn" onclick="openSlideFullscreen()">⛶ 全螢幕</button>
     <!-- prev / next -->
     <button onclick="slideNav(-1)" style="position:absolute;left:0;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.6);border:none;color:#fff;font-size:2rem;padding:12px 16px;cursor:pointer;">&#8249;</button>
@@ -1193,9 +1282,9 @@ canvas{
     <span class="slide-fs-counter" id="slide-fs-counter">1 / 12</span>
   </div>
   <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;">
-    <span style="font-size:0.9rem;color:var(--dim);">第 <span id="slide-cur">1</span> / 12 頁</span>
+    <span style="font-size:.95rem;color:var(--dim);">第 <span id="slide-cur">1</span> / 12 頁</span>
     <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;">
-      <script>for(let i=1;i<=12;i++) document.write(`<button onclick="gotoSlide(${i})" id="sdot${i}" style="width:28px;height:28px;background:${i===1?'var(--c1)':'var(--surface)'};border:2px solid ${i===1?'var(--c1)':'var(--dim)'};color:${i===1?'#000':'var(--dim)'};font-size:0.75rem;cursor:pointer;">${i}</button>`);</script>
+      <script>for(let i=1;i<=12;i++) document.write(`<button onclick="gotoSlide(${i})" id="sdot${i}" class="slide-dot" style="background:${i===1?'var(--c1)':'var(--surface)'};border:2px solid ${i===1?'var(--c1)':'var(--dim)'};color:${i===1?'#000':'var(--dim)'};">${i}</button>`);</script>
     </div>
   </div>
 </div>
@@ -1263,7 +1352,7 @@ canvas{
   <!-- NLM 生成流程 -->
   <div style="background:var(--panel);border:var(--border);padding:20px;margin-bottom:24px;box-shadow:var(--pixel-shadow);">
     <h4 style="font-size:1rem;color:var(--c5);margin-bottom:12px;font-weight:700;">本頁面生成流程</h4>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.9rem;color:var(--dim);">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.95rem;color:var(--dim);">
       <span style="background:var(--c1);color:#000;padding:4px 10px;font-weight:700;">深度研究</span>
       <span>→</span>
       <span style="background:var(--surface);border:1px solid var(--dim);padding:4px 10px;">80 個來源匯入</span>
@@ -1279,6 +1368,7 @@ canvas{
   <!-- FAQ -->
   <div class="faq-section">
     <h4>常見問題 FAQ</h4>
+    <div class="faq-list">
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
         為什麼我的 Gemini 沒有「生成音樂」按鈕？<span>▼</span>
@@ -1319,6 +1409,7 @@ canvas{
         點選時間軸上的音訊條（橘色長條），可以左右拖曳對齊起始點；點選圖片片段的左右邊緣，可以拖曳調整顯示時間長短。建議先把音樂對齊到最開始，再調整每張圖片的長度來配合。
       </div>
     </div>
+    </div>
   </div>
 </div>
 
@@ -1331,23 +1422,22 @@ canvas{
     <div class="video-card" style="padding:0;overflow:hidden;">
       <div style="padding:16px 16px 8px;">
         <h4 style="margin:0 0 4px;">🎬 完整教學影片（AI 自動生成）</h4>
-        <p style="font-size:0.85rem;color:var(--dim);margin:0;">「AI 音樂創作師：來做你自己的畢業歌！」— 由 NotebookLM 生成，適合學生課前預習、課後複習</p>
+        <p style="font-size:.92rem;color:var(--dim);margin:0;">「AI 音樂創作師：來做你自己的畢業歌！」— 由 NotebookLM 生成，適合學生課前預習、課後複習</p>
       </div>
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+      <div class="video-frame">
         <iframe
           src="https://www.youtube.com/embed/ycF3dJfIpy0?rel=0&modestbranding=1"
           title="AI 音樂創作師：來做你自己的畢業歌！｜六年級資訊科技 NotebookLM教學影片"
-          style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
       </div>
       <div style="padding:10px 16px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <span style="font-size:0.8rem;color:var(--dim);">⏱ 約 5 分鐘</span>
-        <span style="font-size:0.8rem;color:var(--dim);">•</span>
-        <span style="font-size:0.8rem;color:var(--dim);">🔒 不公開影片（點連結才能觀看）</span>
+        <span style="font-size:.88rem;color:var(--dim);">⏱ 約 5 分鐘</span>
+        <span style="font-size:.88rem;color:var(--dim);">•</span>
+        <span style="font-size:.88rem;color:var(--dim);">🔒 不公開影片（點連結才能觀看）</span>
         <a href="https://www.youtube.com/watch?v=ycF3dJfIpy0" target="_blank"
-           style="margin-left:auto;font-size:0.85rem;color:var(--c1);text-decoration:none;">
+           style="margin-left:auto;font-size:.92rem;color:var(--c1);text-decoration:none;">
           在 YouTube 開啟 ↗
         </a>
       </div>
@@ -1372,8 +1462,29 @@ canvas{
 
 <!-- ===== FOOTER ===== -->
 <footer class="site-footer">
-  AI 音樂創作師：用 Gemini 做畢業歌曲｜六年級資訊科技教學駕駛艙<br>
-  由 NotebookLM + Claude Code 自動生成 · 部署於 GitHub Pages
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../favicon.svg" alt="" width="56" height="56">
+      <div><strong>AI 音樂創作師：用 Gemini 做畢業歌曲</strong><span>IT COCKPIT 教學駕駛艙・六年級資訊科技</span></div>
+    </div>
+    <ul class="footer-points">
+      <li><span class="fp-icon" aria-hidden="true">🎤</span><div><strong>歌詞說出你們的故事</strong><small>先想好主題、曲風和心情，再請 Gemini 幫忙寫</small></div></li>
+      <li><span class="fp-icon" aria-hidden="true">⚖️</span><div><strong>尊重著作權和同學</strong><small>公開影片前，先確認入鏡的同學都同意</small></div></li>
+      <li><span class="fp-icon" aria-hidden="true">🤖</span><div><strong>AI 協助製作</strong><small>本頁由 NotebookLM + Claude Code 自動生成，部署於 GitHub Pages</small></div></li>
+    </ul>
+    <nav class="footer-links" aria-label="快速連結">
+      <a class="footer-link" href="../index.html">🏠 回教學駕駛艙首頁</a>
+      <a class="footer-link" href="lecture-slides.html">🎬 演講簡報模式</a>
+      <a class="footer-link" href="#sec1">🎵 從第一關開始</a>
+      <a class="footer-link" href="../ai-trainer/index.html">🤖 下一站：AI 訓練師</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by
+      <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
+      <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span>桃園市龍潭區石門國民小學</span></p>
+    <p class="footer-tag">© 2026 IT COCKPIT</p>
+  </div>
 </footer>
 
 <!-- ===== FLOATING TOOLS ===== -->
@@ -1384,7 +1495,7 @@ canvas{
 
 <!-- Timer -->
 <div class="timer-popup" id="timer-popup">
-  <div style="font-size:0.85rem;color:var(--dim);margin-bottom:6px;">課堂計時器</div>
+  <div style="font-size:.92rem;color:var(--dim);margin-bottom:6px;">課堂計時器</div>
   <div class="timer-display" id="timer-display">05:00</div>
   <div class="timer-controls">
     <button class="t-btn" onclick="setTimer(3)">3 分</button>
@@ -1397,7 +1508,7 @@ canvas{
 
 <!-- Lottery -->
 <div class="lottery-popup" id="lottery-popup">
-  <div style="font-size:0.85rem;color:var(--dim);margin-bottom:6px;">座號抽籤（1–30）</div>
+  <div style="font-size:.92rem;color:var(--dim);margin-bottom:6px;">座號抽籤（1–30）</div>
   <div class="lottery-display" id="lottery-result">?</div>
   <div style="text-align:center;">
     <button class="pixel-btn c2" onclick="runLottery()">抽！</button>
@@ -1413,7 +1524,7 @@ canvas{
     <div class="color-dot" style="background:#ff4081" onclick="setDrawColor('#ff4081',this)"></div>
     <div class="color-dot" style="background:#69ff47" onclick="setDrawColor('#69ff47',this)"></div>
     <div class="color-dot" style="background:#ffffff" onclick="setDrawColor('#ffffff',this)"></div>
-    <button style="font-size:0.8rem;padding:4px 8px;background:var(--surface);border:1px solid var(--dim);color:var(--dim);cursor:pointer;" onclick="clearDraw()">清除</button>
+    <button style="font-size:.88rem;padding:4px 8px;background:var(--surface);border:1px solid var(--dim);color:var(--dim);cursor:pointer;" onclick="clearDraw()">清除</button>
   </div>
 </div>
 <canvas id="draw-overlay" class="draw-overlay"></canvas>
@@ -1428,7 +1539,7 @@ canvas{
       <button class="pixel-btn c2" onclick="checkPw()">確認</button>
       <button class="pixel-btn" style="background:var(--dim);color:#000;" onclick="cancelTeacher()">取消</button>
     </div>
-    <div id="pw-error" style="color:var(--c3);font-size:0.9rem;margin-top:8px;"></div>
+    <div id="pw-error" style="color:var(--c3);font-size:.95rem;margin-top:8px;"></div>
   </div>
 </div>
 
@@ -1531,13 +1642,38 @@ function buildPrompt() {
   document.getElementById('lyric-out').textContent = prompt;
 }
 
+// ===================== CANVAS 共用：尺寸 =====================
+// 用「邏輯寬度」畫圖再等比放大，畫布裡的字就會跟網頁字級一起長大；高解析螢幕用實際像素畫，字不會糊
+function fitCanvas(cvs, baseH){
+  const cssW = cvs.clientWidth; if(!cssW) return null;
+  const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 18;
+  const k = Math.max(1, Math.min(root/16, cssW/340));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cvs.style.height = Math.round(baseH*k) + 'px';
+  cvs.width = Math.round(cssW*dpr); cvs.height = Math.round(baseH*k*dpr);
+  const ctx = cvs.getContext('2d'); ctx.setTransform(k*dpr,0,0,k*dpr,0,0);
+  cvs._w = cssW/k; cvs._h = baseH;
+  return {ctx, W: cvs._w};
+}
+function canvasPoint(cvs, e){
+  const r = cvs.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*(cvs._w/r.width), y:(e.clientY-r.top)*(cvs._h/r.height)};
+}
+// 版面寬度改變（轉向、收合後再展開）就重畫
+function watchCanvas(cvs, draw){
+  let last = 0;
+  const run = () => { const w = cvs.clientWidth; if(w && w !== last){ last = w; draw(); } };
+  if('ResizeObserver' in window) new ResizeObserver(run).observe(cvs.parentElement);
+  window.addEventListener('resize', run); run();
+}
+
 // ===================== CANVAS: COLOR-MOOD =====================
 (function(){
   const cvs = document.getElementById('canvas-color');
   if(!cvs) return;
   function draw(){
-    const W = cvs.offsetWidth; cvs.width=W; cvs.height=220;
-    const ctx = cvs.getContext('2d');
+    const fit = fitCanvas(cvs,220); if(!fit) return;
+    const {ctx, W} = fit;
     ctx.clearRect(0,0,W,220);
     const items=[
       {color:'#ffb347',bg:'linear-gradient',label:'暖橘黃',music:'歡快、溫暖、充滿希望',mood:'HAPPY'},
@@ -1555,29 +1691,27 @@ function buildPrompt() {
       ctx.globalAlpha=1;
       // label
       ctx.fillStyle='#fff';
-      ctx.font='bold 16px "Noto Sans TC"';
+      ctx.font='bold '+Math.min(16,(pw-14)/4)+'px "Noto Sans TC"';
       ctx.textAlign='center';
       ctx.fillText(item.label, i*pw+pw/2, 80);
-      ctx.font='12px "Noto Sans TC"';
+      ctx.font='13px "Noto Sans TC"';
       ctx.fillStyle='#e8e4f8';
       ctx.fillText(item.mood, i*pw+pw/2, 100);
       // music desc
       ctx.fillStyle='#b0b0d0';
-      ctx.font='11px "Noto Sans TC"';
+      ctx.font='13px "Noto Sans TC"';
       const words = item.music.split('、');
-      words.forEach((w,j)=> ctx.fillText(w, i*pw+pw/2, 158+j*18));
+      words.forEach((w,j)=> ctx.fillText(w, i*pw+pw/2, 156+j*16));
     });
     ctx.font='bold 14px "Noto Sans TC"';
-    ctx.fillStyle='#7070a0';
+    ctx.fillStyle='#a6a6d2';
     ctx.textAlign='center';
-    ctx.fillText('點擊色塊查看對應音樂情緒 →', W/2, 208);
+    ctx.fillText('點擊色塊查看對應音樂情緒 →', W/2, 212);
   }
-  draw();
-  window.addEventListener('resize',draw);
+  watchCanvas(cvs, draw);
   cvs.addEventListener('click', e=>{
-    const rect=cvs.getBoundingClientRect();
-    const x=(e.clientX-rect.left)*(cvs.width/rect.width);
-    const pw=cvs.width/4;
+    const {x}=canvasPoint(cvs,e);
+    const pw=cvs._w/4;
     const idx=Math.floor(x/pw);
     const msgs=['暖橘黃：生成「歡快溫暖」的音樂，適合活潑的畢業歌！','冷藍色：生成「抒情深沉」的音樂，帶有懷念感！','紫羅蘭：生成「夢幻優雅」的音樂，像童話故事！','高對比：生成「節奏強烈」的音樂，充滿活力！'];
     if(msgs[idx]) alert(msgs[idx]);
@@ -1596,8 +1730,8 @@ function buildPrompt() {
   ];
   let selectedIdx = -1;
   function draw(){
-    const W=cvs.offsetWidth; cvs.width=W; cvs.height=240;
-    const ctx=cvs.getContext('2d');
+    const fit=fitCanvas(cvs,240); if(!fit) return;
+    const {ctx, W}=fit;
     ctx.clearRect(0,0,W,240);
     const pw=W/4;
     styles.forEach((s,i)=>{
@@ -1606,12 +1740,12 @@ function buildPrompt() {
       ctx.fillRect(i*pw+4,4,pw-8,100);
       if(!active){ctx.strokeStyle=s.color;ctx.lineWidth=2;ctx.strokeRect(i*pw+4,4,pw-8,100);}
       ctx.fillStyle = active?'#000':'#e8e4f8';
-      ctx.font='bold 15px "Noto Sans TC"';
+      ctx.font='bold '+Math.min(15,(pw-14)/4)+'px "Noto Sans TC"';
       ctx.textAlign='center';
       ctx.fillText(s.name, i*pw+pw/2, 58);
       if(active){
         ctx.fillStyle='#000';
-        ctx.font='11px "Noto Sans TC"';
+        ctx.font='13px "Noto Sans TC"';
         ctx.fillText('已選！', i*pw+pw/2, 80);
       }
     });
@@ -1626,30 +1760,27 @@ function buildPrompt() {
       ctx.textAlign='left';
       ctx.fillText('提示詞範例：',14,138);
       ctx.fillStyle='#e8e4f8';
-      ctx.font='13px "Noto Sans TC"';
+      ctx.font='15px "Noto Sans TC"';
       // wrap text
-      const words=s.prompt; let line=''; let y=158;
+      const words=s.prompt; let line=''; let y=160;
       for(let c of words){
         const test=line+c;
         if(ctx.measureText(test).width>W-30){
-          ctx.fillText(line,14,y); line=c; y+=20;
+          ctx.fillText(line,14,y); line=c; y+=21;
         } else { line=test; }
       }
       ctx.fillText(line,14,y);
     } else {
-      ctx.fillStyle='#7070a0';ctx.font='14px "Noto Sans TC"';
+      ctx.fillStyle='#a6a6d2';ctx.font='14px "Noto Sans TC"';
       ctx.textAlign='center';
       ctx.fillText('點擊上方風格，查看對應的提示詞範例',W/2,168);
     }
   }
-  draw();
-  window.addEventListener('resize',draw);
+  watchCanvas(cvs, draw);
   cvs.addEventListener('click',e=>{
-    const rect=cvs.getBoundingClientRect();
-    const x=(e.clientX-rect.left)*(cvs.width/rect.width);
-    const y=(e.clientY-rect.top)*(cvs.height/rect.height);
+    const {x,y}=canvasPoint(cvs,e);
     if(y<108){
-      const pw=cvs.width/4;
+      const pw=cvs._w/4;
       selectedIdx=Math.floor(x/pw);
       draw();
     }
@@ -1671,8 +1802,8 @@ const tlTotal = 30;
 function drawTimeline(){
   const cvs = document.getElementById('canvas-timeline');
   if(!cvs) return;
-  const W=cvs.offsetWidth; cvs.width=W; cvs.height=200;
-  const ctx=cvs.getContext('2d');
+  const fit=fitCanvas(cvs,200); if(!fit) return;
+  const {ctx, W}=fit;
   ctx.clearRect(0,0,W,200);
   let x=8;
   const barH=60, barY=50;
@@ -1686,15 +1817,15 @@ function drawTimeline(){
     ctx.font='bold 12px "Noto Sans TC"';
     ctx.textAlign='center';
     ctx.fillText(seg.label,x+sw/2-2,barY+20);
-    ctx.font='10px "Noto Sans TC"';
+    ctx.font='11px "Noto Sans TC"';
     ctx.fillText(seg.duration+'秒',x+sw/2-2,barY+38);
     x+=sw;
   });
   // time axis
-  ctx.fillStyle='#7070a0'; ctx.font='11px "Noto Sans TC"';
+  ctx.fillStyle='#a6a6d2'; ctx.font='13px "Noto Sans TC"';
   for(let t=0;t<=30;t+=5){
     const tx=8+t*scale;
-    ctx.fillStyle='#7070a0'; ctx.textAlign='center';
+    ctx.fillStyle='#a6a6d2'; ctx.textAlign=t===0?'left':t===30?'right':'center';
     ctx.fillText(t+'s',tx,barY+barH+18);
     ctx.fillStyle='rgba(255,255,255,0.15)';
     ctx.fillRect(tx-1,barY,2,barH);
@@ -1712,14 +1843,12 @@ function drawTimeline(){
   ctx.fillStyle='#e8e4f8'; ctx.font='13px "Noto Sans TC"'; ctx.textAlign='left';
   ctx.fillText('點擊片段查看內容說明',8,170);
 }
-drawTimeline();
-window.addEventListener('resize',drawTimeline);
+if(document.getElementById('canvas-timeline')) watchCanvas(document.getElementById('canvas-timeline'), drawTimeline);
 
 document.getElementById('canvas-timeline')?.addEventListener('click',e=>{
   const cvs=document.getElementById('canvas-timeline');
-  const rect=cvs.getBoundingClientRect();
-  const x=(e.clientX-rect.left)*(cvs.width/rect.width)-8;
-  const scale=(cvs.width-16)/30;
+  const x=canvasPoint(cvs,e).x-8;
+  const scale=(cvs._w-16)/30;
   let cum=0;
   for(const seg of tlSegments){
     const sw=seg.duration*scale;

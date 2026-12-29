@@ -30,6 +30,8 @@
   *,*::before,*::after{box-sizing:border-box}
   html{font-size:18px;scroll-behavior:smooth}
   :root{
+    --maxw:88rem; --gutter:clamp(16px,3vw,40px);
+    --ft-bg:linear-gradient(180deg,#0d1828,#070d17); --ft-line:var(--c1); --ft-text:var(--ink); --ft-dim:var(--muted); --ft-accent:var(--c1); --ft-chip:rgba(255,255,255,.05); --ft-edge:var(--line);
     --bg:#070b16; --panel:#111b2e; --panel2:#16233b; --surface:#111b2e;
     --c1:#00e5ff; --c2:#ffcf5c; --c3:#ff5470; --c4:#2bff88; --c5:#ff5470;
     --cyan:#00e5ff; --green:#2bff88; --gold:#ffcf5c; --red:#ff5470;
@@ -45,26 +47,26 @@
       linear-gradient(90deg,rgba(120,160,220,.05) 1px,transparent 1px);
     background-size:auto,auto,42px 42px,42px 42px;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
   .mono{font-family:'JetBrains Mono',monospace}
 
   /* ===== Header ===== */
   .site-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(7,11,22,.8);border-bottom:1px solid var(--line)}
-  .header-inner{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .header-inner{max-width:var(--maxw);margin:0 auto;padding:11px var(--gutter);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .home-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:2px solid var(--c1);background:transparent;color:var(--c1);
-    font-weight:700;font-size:.82rem;letter-spacing:1px;transition:.2s;white-space:nowrap;border-radius:8px}
+    font-weight:700;font-size:.9rem;letter-spacing:1px;transition:.2s;white-space:nowrap;border-radius:8px}
   .home-btn:hover{background:var(--c1);color:#04121a;transform:translateY(-1px)}
   .header-title{font-weight:900;font-size:1.05rem;display:flex;align-items:center;gap:8px}
-  .grade-chip{font-family:'JetBrains Mono',monospace;font-size:.66rem;font-weight:700;letter-spacing:1px;color:#04121a;
+  .grade-chip{font-family:'JetBrains Mono',monospace;font-size:.84rem;font-weight:700;letter-spacing:1px;color:#04121a;
     background:var(--c1);padding:3px 9px;border-radius:6px}
-  .progress-wrap{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.78rem;color:var(--muted)}
+  .progress-wrap{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted)}
   .progress-bar{width:120px;height:8px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:99px;overflow:hidden}
   .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--c4),var(--c1));transition:width .4s}
 
   /* ===== Mode Bar ===== */
   .mode-bar{background:rgba(0,0,0,.3);border-bottom:1px solid var(--line)}
-  .mode-inner{max-width:1180px;margin:0 auto;padding:7px 24px;display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--muted)}
-  .mode-btn{border:1px solid var(--line);background:transparent;color:var(--muted);padding:4px 12px;border-radius:99px;cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:700;transition:.15s}
+  .mode-inner{max-width:var(--maxw);margin:0 auto;padding:7px var(--gutter);display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted)}
+  .mode-btn{border:1px solid var(--line);background:transparent;color:var(--muted);padding:4px 12px;border-radius:99px;cursor:pointer;font-family:inherit;font-size:.88rem;font-weight:700;transition:.15s}
   .mode-btn.active{background:var(--c2);color:#04121a;border-color:var(--c2)}
   .teacher-only{display:none}
   body.teacher-mode .teacher-only{display:block}
@@ -76,9 +78,9 @@
   .shield{font-size:3.8rem;filter:drop-shadow(0 0 18px rgba(0,229,255,.55));animation:pulse 2.6s ease-in-out infinite}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
   .hero h1{font-size:2.4rem;margin:.25em 0 .1em;font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .sub{color:var(--muted);font-size:1.05rem;max-width:660px;margin:0 auto 14px}
+  .hero .sub{color:var(--muted);font-size:1.05rem;max-width:42em;margin:0 auto 14px}
   .obj-chips{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:16px 0 22px}
-  .obj-chip{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 15px;font-size:.9rem;color:var(--ink)}
+  .obj-chip{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 15px;font-size:.95rem;color:var(--ink)}
   .obj-chip b{color:var(--c1)}
   .btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;padding:14px 26px;border-radius:14px;font-size:1.05rem;transition:.18s;border:1px solid transparent;cursor:pointer}
   .btn-main{background:linear-gradient(135deg,var(--c1),#0096c7);color:#04121a;box-shadow:0 8px 24px rgba(0,229,255,.35)}
@@ -88,14 +90,14 @@
 
   /* ===== Stage nav pills ===== */
   .stage-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 0 0}
-  .stage-pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:.92rem;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s}
+  .stage-pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-size:.95rem;font-weight:700;color:var(--muted);cursor:pointer;transition:.15s}
   .stage-pill:hover{border-color:var(--c1);color:var(--c1)}
   .stage-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--c1)}
 
   /* ===== Sections ===== */
-  section.level{padding:34px 0 6px}
+  section.level{padding:34px 0 6px;scroll-margin-top:64px}
   .sec-head{display:flex;align-items:center;gap:13px;margin-bottom:18px;flex-wrap:wrap}
-  .stage-badge{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.7rem;letter-spacing:1px;color:#04121a;background:var(--c1);padding:7px 13px;border-radius:7px;white-space:nowrap}
+  .stage-badge{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.84rem;letter-spacing:1px;color:#04121a;background:var(--c1);padding:7px 13px;border-radius:7px;white-space:nowrap}
   .sec-title{font-size:1.4rem;font-weight:900;margin:0}
   .sec-rule{flex:1;height:1px;min-width:20px;background:linear-gradient(90deg,rgba(0,229,255,.5),transparent)}
 
@@ -111,15 +113,15 @@
   /* clue detector */
   .detector{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
   .detector h4{margin:0 0 6px;font-size:1.08rem;color:var(--c2)}
-  .detector .hint{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+  .detector .hint{color:var(--muted);font-size:.95rem;margin:0 0 14px}
   .mail{background:#0a1322;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:1rem;line-height:1.9}
-  .mail .row{color:var(--muted);font-size:.92rem;margin-bottom:4px}
+  .mail .row{color:var(--muted);font-size:.95rem;margin-bottom:4px}
   .clue{cursor:pointer;border-bottom:2px dashed var(--c3);padding:1px 3px;border-radius:4px;transition:.15s;font-weight:700}
   .clue:hover{background:rgba(255,84,112,.15)}
   .clue.found{background:rgba(43,255,136,.2);border-bottom:2px solid var(--c4);color:var(--c4);cursor:default}
   .det-status{margin-top:12px;font-weight:800;color:var(--c2);text-align:center;font-size:1rem}
   .det-explain{margin-top:8px;display:grid;gap:6px}
-  .det-explain div{font-size:.92rem;color:var(--muted);padding:6px 10px;background:rgba(0,0,0,.25);border-radius:8px;display:none}
+  .det-explain div{font-size:.95rem;color:var(--muted);padding:6px 10px;background:rgba(0,0,0,.25);border-radius:8px;display:none}
   .det-explain div.show{display:block}
   .det-explain b{color:var(--c4)}
 
@@ -140,7 +142,7 @@
   .quiz-fb.no{background:rgba(255,84,112,.1);color:var(--c3)}
 
   .teacher-note{background:rgba(255,207,92,.08);border:1px dashed rgba(255,207,92,.45);border-radius:12px;padding:16px 18px;margin-bottom:14px}
-  .teacher-note .tn-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:1px;color:var(--c2);font-weight:700;margin-bottom:6px}
+  .teacher-note .tn-tag{font-family:'JetBrains Mono',monospace;font-size:.84rem;letter-spacing:1px;color:var(--c2);font-weight:700;margin-bottom:6px}
   .teacher-note p{margin:4px 0;font-size:.95rem;color:var(--muted)}
   .teacher-note b{color:#fff}
 
@@ -153,7 +155,7 @@
   .step3{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:13px;padding:15px}
   .step3 .n{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;background:var(--c1);color:#04121a;font-weight:900;border-radius:8px;margin-bottom:7px}
   .step3 .st{font-weight:800;font-size:.96rem}
-  .step3 .sx{color:var(--muted);font-size:.86rem}
+  .step3 .sx{color:var(--muted);font-size:.92rem}
 
   /* slide player */
   .slide-player{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
@@ -162,8 +164,8 @@
   .slide-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:64px;background:rgba(0,0,0,.55);border:2px solid var(--c1);color:var(--c1);font-size:1.6rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:10px}
   .slide-nav:hover{background:var(--c1);color:#04121a}
   .slide-nav.prev{left:12px}.slide-nav.next{right:12px}
-  .slide-fs-btn{position:absolute;top:12px;right:12px;background:var(--c1);color:#04121a;border:none;padding:7px 13px;font-size:.9rem;cursor:pointer;border-radius:20px;font-weight:800;font-family:inherit}
-  .slide-counter{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;padding:4px 12px;border-radius:99px;font-family:'JetBrains Mono',monospace;font-size:.82rem}
+  .slide-fs-btn{position:absolute;top:12px;right:12px;background:var(--c1);color:#04121a;border:none;padding:7px 13px;font-size:.95rem;cursor:pointer;border-radius:20px;font-weight:800;font-family:inherit}
+  .slide-counter{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;padding:4px 12px;border-radius:99px;font-family:'JetBrains Mono',monospace;font-size:.9rem}
   .slide-strip{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px}
   .slide-strip img{height:58px;border-radius:6px;border:2px solid transparent;cursor:pointer;opacity:.6;transition:.15s}
   .slide-strip img.active{border-color:var(--c1);opacity:1}
@@ -182,8 +184,8 @@
   .nb-card:hover{transform:translateY(-3px);border-color:var(--c1)}
   .nb-card .e{font-size:1.7rem}
   .nb-card h5{margin:0 0 3px;font-size:1rem;font-weight:800}
-  .nb-card p{margin:0;font-size:.86rem;color:var(--muted)}
-  .flow{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:.92rem;color:var(--muted);margin-bottom:16px}
+  .nb-card p{margin:0;font-size:.92rem;color:var(--muted)}
+  .flow{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:.95rem;color:var(--muted);margin-bottom:16px}
   .flow b{color:var(--c1)}
   .faq{display:grid;gap:9px}
   .faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
@@ -201,7 +203,7 @@
   #panel-lottery{bottom:18px}#panel-timer{bottom:80px}
   .tool-panel h4{margin:0 0 10px;font-size:1rem;display:flex;justify-content:space-between}
   .tool-panel h4 .close{cursor:pointer;color:var(--muted)}
-  .btn-primary{background:var(--c1);color:#04121a;border:none;padding:8px 12px;border-radius:9px;font-family:inherit;font-weight:800;cursor:pointer;font-size:.9rem}
+  .btn-primary{background:var(--c1);color:#04121a;border:none;padding:8px 12px;border-radius:9px;font-family:inherit;font-weight:800;cursor:pointer;font-size:.95rem}
   .lottery-result{margin-top:10px;text-align:center;font-size:1.5rem;font-weight:900;color:var(--c2);min-height:34px;padding:6px;background:rgba(0,0,0,.25);border-radius:9px}
   .timer-display{text-align:center;font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:700;color:var(--c4);margin:6px 0}
 
@@ -211,13 +213,7 @@
   .draw-toolbar.show{display:flex}
   .draw-toolbar .color-dot{width:26px;height:26px;border:2px solid #000;border-radius:50%;cursor:pointer;padding:0;transition:.2s}
   .draw-toolbar .color-dot.active{transform:scale(1.2);box-shadow:0 0 8px currentColor}
-  .draw-toolbar .draw-clear{background:transparent;border:2px solid var(--c5);color:var(--c5);padding:4px 12px;border-radius:8px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.85rem}
-
-  .site-credit{text-align:center;padding:30px 16px 40px;font-size:.82rem;color:rgba(255,255,255,.5);border-top:1px solid var(--line);margin-top:30px}
-  .site-credit__heart{display:inline-block;margin:0 2px;filter:saturate(1.2)}
-  .site-credit__author{color:rgba(255,255,255,.7);border-bottom:1px dotted currentColor;transition:.2s}
-  .site-credit__author:hover{color:var(--c1);border-bottom-color:var(--c1)}
-  .skd{color:rgba(255,255,255,.32);font-size:.72rem;margin-top:8px}
+  .draw-toolbar .draw-clear{background:transparent;border:2px solid var(--c5);color:var(--c5);padding:4px 12px;border-radius:8px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.92rem}
 
   @media(max-width:820px){
     html{font-size:17px}
@@ -225,6 +221,92 @@
     .progress-wrap{display:none}.hero h1{font-size:1.9rem}
     .tool-panel{right:18px}#panel-timer{bottom:80px}
   }
+
+  /* ===== 頁尾 ===== */
+  .site-footer{margin-top:56px;padding:0 0 26px;text-align:left;background:var(--ft-bg);border-top:4px solid var(--ft-line);color:var(--ft-text);font-size:1rem;line-height:1.6}
+  .footer-inner,.footer-bottom{max-width:var(--maxw);margin:0 auto;padding-left:var(--gutter);padding-right:calc(var(--gutter) + 62px)}
+  .footer-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-top:34px;padding-bottom:28px}
+  .footer-brand{display:flex;gap:16px;align-items:center}
+  .footer-brand img{width:3.2rem;height:3.2rem;border-radius:12px;flex:none}
+  .footer-brand strong{display:block;font-size:1.2rem;line-height:1.4;color:var(--ft-accent)}
+  .footer-brand span{font-size:.95rem;color:var(--ft-dim)}
+  .footer-points{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  .footer-points li{display:flex;gap:12px;align-items:flex-start}
+  .fp-icon{flex:none;width:2.5rem;height:2.5rem;display:grid;place-items:center;font-size:1.25rem;border-radius:10px;background:var(--ft-chip);border:1px solid var(--ft-edge)}
+  .footer-points strong{display:block;font-size:1rem;line-height:1.5}
+  .footer-points small{display:block;font-size:.92rem;color:var(--ft-dim)}
+  .footer-links{display:flex;flex-wrap:wrap;gap:10px}
+  .footer-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--ft-edge);border-radius:999px;background:var(--ft-chip);color:var(--ft-text);text-decoration:none;font-size:.95rem;font-weight:700}
+  .footer-link:hover{border-color:var(--ft-accent);color:var(--ft-accent)}
+  .footer-bottom{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+  .site-footer .site-credit{margin:0;padding:0;border:0;font-size:.95rem;color:var(--ft-dim);text-align:left}
+  .site-credit__heart{display:inline-block;margin:0 2px}
+  .site-footer .site-credit__author{color:var(--ft-text);font-weight:700;text-decoration:none;border-bottom:1px dotted currentColor}
+  .site-footer .site-credit__author:hover{color:var(--ft-accent)}
+  .footer-tag{margin:0;padding:4px 14px;border:1px solid var(--ft-edge);border-radius:999px;background:var(--ft-chip);font-size:.88rem;color:var(--ft-dim)}
+  @media (min-width:700px){.footer-points{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (min-width:1100px){
+    .footer-inner,.footer-bottom{padding-right:var(--gutter)}
+    .footer-inner{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+    .footer-points{grid-column:1/-1;grid-row:2;gap:28px}
+    .footer-links{justify-content:flex-end}
+  }
+  @media (max-width:699px){.footer-dot{display:none}.footer-school{display:block}}
+  @media print{.site-footer{display:none}}
+
+  /* 根字級只在螢幕上跟著寬度放大，列印不受影響；rem 全部一起長大 */
+  @media screen and (min-width:1440px){html{font-size:19px}}
+  @media screen and (min-width:1700px){html{font-size:21px}}
+  @media screen and (min-width:2200px){html{font-size:24px}}
+
+  @media screen and (min-width:1100px){
+    /* 左右各留 84px，剛好放得下右下角的浮動工具，不會蓋到內容 */
+    :root{--gutter:84px}
+    header.hero{padding:46px 0 42px;text-align:left}
+    .hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:clamp(36px,5vw,96px);align-content:center}
+    .hero .wrap>*{grid-column:1}
+    .hero .hero-icon{justify-self:start;line-height:1.3}
+    .hero h1{font-size:3rem;line-height:1.3;margin:.1em 0 .25em}
+    .hero .sub{max-width:none;margin:0 0 .6em;font-size:1.15rem}
+    .hero .obj-chips{justify-content:flex-start;margin:10px 0 0;align-self:start}
+    .obj-chip{font-size:1rem}
+    .hero .stage-nav{grid-column:2;grid-row:1/5;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:12px;padding:0}
+    .hero .stage-pill{border-radius:14px;padding:13px 22px;font-size:1.1rem;color:var(--ink)}
+    section.level{padding:44px 0 6px}
+    .sec-title{font-size:1.6rem}
+    .steps-card,.detector,.lab,.quiz{padding:26px 28px}
+    .steps-card h4,.detector h4,.lab h4,.quiz h4{font-size:1.2rem}
+    /* 概念卡和互動卡並排；其餘跨滿整列 */
+    section.level.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .split>*{grid-column:1/-1;min-width:0;margin-bottom:0}
+    .split>.sec-head{margin-bottom:2px}
+    .split>.half{grid-column:auto}
+    .split>.steps-card.half{display:flex;flex-direction:column}
+    .split>.steps-card.half .tip-box{margin-top:auto}
+    .split>.steps-card.half .steps-list{margin-bottom:16px}
+    .steps-card.wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3vw,56px);align-items:start}
+    .steps-card.wide h4{grid-column:1/-1}
+    .steps-card.wide .concept{grid-column:1}
+    .steps-card.wide .tip-box{grid-column:1;grid-row:3;margin-top:0}
+    .steps-card.wide .steps-list{grid-column:2;grid-row:2/4}
+    .quiz.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,3vw,56px)}
+    .quiz.two h4{grid-column:1/-1}
+    .quiz.two .quiz-q{margin-bottom:0}
+    .game{padding:34px 36px}
+    .game h3{font-size:1.6rem}
+    .step3{padding:20px}
+    .step3 .st{font-size:1.08rem}
+    /* 簡報：大圖在左、8 張縮圖排成兩欄在右，高度剛好一樣，一個畫面看得完 */
+    .slide-player{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+    .slide-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;overflow:visible}
+    .slide-strip img{width:100%;height:auto;aspect-ratio:1600/893;object-fit:cover}
+    .nb-card{padding:22px}
+    .nb-card h5{font-size:1.1rem}
+    .faq{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+    .faq details{padding:6px 20px}
+  }
+  @media (hover:none){.nb-card:hover,.lab-btn:hover,.btn-main:hover{transform:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script src="../assets/slide-thumbs.js"></script>
 <script src="../assets/webp-fallback.js" defer></script>
@@ -248,14 +330,14 @@
     <span class="mono">MODE</span>
     <button class="mode-btn active" id="mb-student" onclick="setMode('student')">👦 學生模式</button>
     <button class="mode-btn" id="mb-teacher" onclick="askTeacher()">👩‍🏫 教師模式</button>
-    <span style="margin-left:auto;font-size:.74rem" class="teacher-only">✅ 教師模式：已顯示教學提示與解答</span>
+    <span style="margin-left:auto;font-size:.86rem" class="teacher-only">✅ 教師模式：已顯示教學提示與解答</span>
   </div>
 </div>
 
 <header class="hero">
   <div class="scan"></div>
   <div class="wrap">
-    <div class="shield">🛡️</div>
+    <div class="shield hero-icon">🛡️</div>
     <h1>資安特攻隊：釣魚郵件偵蒐</h1>
     <p class="sub">壞蛋「釣魚怪客」到處散播假訊息騙帳號密碼！你是鱻盾資安特攻隊的新兵，跟著阿盾教官一封封揪出陷阱，集滿 5 枚資安徽章晉升正式隊員。</p>
     <div class="obj-chips">
@@ -277,9 +359,9 @@
 <div class="wrap">
 
   <!-- STAGE 1 -->
-  <section class="level" id="s1">
+  <section class="level split" id="s1">
     <div class="sec-head"><span class="stage-badge">STAGE 1</span><h2 class="sec-title">釣魚是什麼？先學「一看寄件人」</h2><div class="sec-rule"></div></div>
-    <div class="steps-card">
+    <div class="steps-card half">
       <h4>🎣 核心概念</h4>
       <p class="concept">網路釣魚（Phishing）就是壞人「假裝」成你信任的對象（銀行、老師、官方、好友），用假訊息騙你交出帳號、密碼或錢。就像釣魚一樣丟出「誘餌」，等你上鉤。第一招防身術：<b style="color:#fff">看寄件人</b>。</p>
       <ul class="steps-list">
@@ -290,7 +372,7 @@
       <div class="tip-box">🔑 口訣：<b>真公司不會用免費信箱寄重要通知。</b></div>
     </div>
 
-    <div class="detector">
+    <div class="detector half">
       <h4>🕵️ 破綻偵測器：點出這封信的可疑處</h4>
       <p class="hint">這是攔截到的一封信。用手指點點看，找出 <b id="clueTotal">4</b> 個破綻！（點對會變綠）</p>
       <div class="mail">
@@ -309,7 +391,7 @@
       </div>
     </div>
 
-    <div class="quiz" data-stage="1">
+    <div class="quiz two" data-stage="1">
       <h4>✅ 形成性評量（答對才算過關）</h4>
       <div class="quiz-q" data-correct="1">
         <div class="q">Q1. 收到寄件人是 <span class="mono">google-security@gmai1-support.com</span> 的信，最可疑的地方是？</div>
@@ -343,7 +425,7 @@
   <!-- STAGE 2 -->
   <section class="level" id="s2">
     <div class="sec-head"><span class="stage-badge">STAGE 2</span><h2 class="sec-title">二看語氣、三看連結</h2><div class="sec-rule"></div></div>
-    <div class="steps-card">
+    <div class="steps-card wide">
       <h4>⏰🔗 核心概念</h4>
       <p class="concept">釣魚怪客最愛兩招：用「<b style="color:#fff">恐嚇催促</b>」讓你慌張、用「<b style="color:#fff">假連結</b>」把你帶到假網站。</p>
       <ul class="steps-list">
@@ -353,7 +435,7 @@
       </ul>
       <div class="tip-box">🔑 口訣：<b>越急越要慢；點之前先看真網址，對不上就是陷阱。</b></div>
     </div>
-    <div class="quiz" data-stage="2">
+    <div class="quiz two" data-stage="2">
       <h4>✅ 形成性評量</h4>
       <div class="quiz-q" data-correct="1">
         <div class="q">Q3. 訊息說「您的帳號將在 24 小時內停權，請立即點擊」，這是什麼手法？</div>
@@ -385,7 +467,7 @@
   <!-- STAGE 3 -->
   <section class="level" id="s3">
     <div class="sec-head"><span class="stage-badge">STAGE 3</span><h2 class="sec-title">四看要求、五看好康與錯字</h2><div class="sec-rule"></div></div>
-    <div class="steps-card">
+    <div class="steps-card wide">
       <h4>🔒🎁 核心概念</h4>
       <p class="concept">最後兩看，也是最致命的：他<b style="color:#fff">要你的祕密</b>（密碼/驗證碼），或用<b style="color:#fff">天大好康</b>讓你失去戒心。</p>
       <ul class="steps-list">
@@ -395,7 +477,7 @@
       </ul>
       <div class="tip-box">🔑 口訣：<b>密碼和驗證碼，天王老子來要都不給；太好康＋一堆錯字，假的機率超高。</b></div>
     </div>
-    <div class="quiz" data-stage="3">
+    <div class="quiz two" data-stage="3">
       <h4>✅ 形成性評量</h4>
       <div class="quiz-q" data-correct="1">
         <div class="q">Q5. 哪一種要求最該提高警覺、絕對不能照做？</div>
@@ -427,7 +509,7 @@
   <!-- STAGE 4 -->
   <section class="level" id="s4">
     <div class="sec-head"><span class="stage-badge">STAGE 4</span><h2 class="sec-title">守住城門：密碼安全 × 個資保護</h2><div class="sec-rule"></div></div>
-    <div class="steps-card">
+    <div class="steps-card wide">
       <h4>🔑🛡️ 核心概念</h4>
       <p class="concept">就算識破釣魚，平常也要把「城門」守好——好密碼 + 不亂給個資，是你的兩道城牆。</p>
       <ul class="steps-list">
@@ -437,7 +519,7 @@
       </ul>
       <div class="tip-box">🔑 口訣：<b>密碼長又不重複、兩步驟驗證加把鎖；個資送出先想清楚。</b></div>
     </div>
-    <div class="quiz" data-stage="4">
+    <div class="quiz two" data-stage="4">
       <h4>✅ 形成性評量</h4>
       <div class="quiz-q" data-correct="2">
         <div class="q">Q7. 下列哪個是好的密碼習慣？</div>
@@ -479,7 +561,7 @@
       </div>
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
         <a class="btn btn-main" href="https://notebooklm.google.com/notebook/018c2475-55f2-4e48-9a7f-ee53412bc1ac" target="_blank" rel="noopener">🎮 開始闖關（進入聊天室）</a>
-        <span style="color:var(--muted);font-size:.9rem"><b style="color:var(--c2)">🏅</b> 集滿 5 枚資安徽章即可晉升正式隊員</span>
+        <span style="color:var(--muted);font-size:.95rem"><b style="color:var(--c2)">🏅</b> 集滿 5 枚資安徽章即可晉升正式隊員</span>
       </div>
     </div>
     <div class="tip-box" style="margin-top:14px;background:rgba(255,84,112,.08);border-color:rgba(255,84,112,.3);color:var(--c3)">
@@ -528,10 +610,30 @@
 
 </div>
 
-<footer class="site-credit">
-  Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by
-  <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
-  <div class="skd">桃園市龍潭區石門國民小學 · IT COCKPIT 教學駕駛艙　|　NotebookLM × Claude Code 打造</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="../favicon.svg" alt="" width="56" height="56">
+      <div><strong>資安特攻隊：釣魚郵件偵蒐</strong><span>IT COCKPIT 教學駕駛艙・五年級資訊素養</span></div>
+    </div>
+    <ul class="footer-points">
+      <li><span class="fp-icon" aria-hidden="true">🎣</span><div><strong>五看識破釣魚</strong><small>先看寄件人，再看語氣、連結和要求，最後留意好康與錯字</small></div></li>
+      <li><span class="fp-icon" aria-hidden="true">📞</span><div><strong>萬一上當別怕</strong><small>立刻告訴大人、改密碼，再撥打 165 反詐騙專線</small></div></li>
+      <li><span class="fp-icon" aria-hidden="true">🤖</span><div><strong>AI 教官陪你練習</strong><small>用 NotebookLM × Claude Code 打造，照老師準備的教材出題</small></div></li>
+    </ul>
+    <nav class="footer-links" aria-label="快速連結">
+      <a class="footer-link" href="../index.html">🏠 回教學駕駛艙首頁</a>
+      <a class="footer-link" href="#play">🎮 實戰闖關</a>
+      <a class="footer-link" href="#slides">📖 授課簡報</a>
+      <a class="footer-link" href="../ai-trainer/index.html">🤖 下一站：AI 訓練師</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="site-credit">Made with <span class="site-credit__heart" aria-label="愛心">❤️</span> by
+      <a href="https://cagoooo.github.io/Akai/" target="_blank" rel="noopener noreferrer" class="site-credit__author">阿凱老師</a>
+      <span class="footer-school"><span class="footer-dot" aria-hidden="true">・</span>桃園市龍潭區石門國民小學</span></p>
+    <p class="footer-tag">© 2026 IT COCKPIT</p>
+  </div>
 </footer>
 
 <!-- 全螢幕 overlay -->
@@ -553,7 +655,7 @@
 </div>
 <div class="tool-panel" id="panel-lottery">
   <h4>🎲 隨機抽號 <span class="close" onclick="togglePanel('lottery')">✕</span></h4>
-  <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:.85rem;color:var(--dim);flex-wrap:wrap">
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:.92rem;color:var(--dim);flex-wrap:wrap">
     <span>號碼</span>
     <input type="number" id="lot-min" value="1" min="1" style="width:52px;padding:4px 6px;background:var(--bg);border:1px solid var(--c1);color:var(--text);font-family:inherit;border-radius:6px">
     <span>～</span>
@@ -580,7 +682,7 @@
 
 <canvas id="drawCanvas"></canvas>
 <div class="draw-toolbar" id="drawToolbar">
-  <span style="font-size:.85rem;color:var(--dim)">🖊️</span>
+  <span style="font-size:.92rem;color:var(--dim)">🖊️</span>
   <button class="color-dot active" style="background:#ff4081" onclick="setPenColor('#ff4081',this)"></button>
   <button class="color-dot" style="background:#ffd740" onclick="setPenColor('#ffd740',this)"></button>
   <button class="color-dot" style="background:#00e5ff" onclick="setPenColor('#00e5ff',this)"></button>
