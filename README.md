@@ -10,7 +10,7 @@
 
 IT Cockpit 是一套為國小資訊科技課程設計的互動式教學入口。它將三至六年級、創造能力資賦優異課程與教師研習教材，整理成可直接投影、操作、練習與複習的獨立教學艙。
 
-本專案目前整理 **43 個課程入口**，其中 42 個教學艙已上線，Tinkercad 3D 列印課程仍在規劃中。內容從電腦操作、網路搜尋、影像設計、Scratch、micro:bit，到 AI 素養、媒體識讀、生成式 AI 創作與專題實作。
+本專案目前整理 **47 個課程入口**，已全部上線。內容從電腦操作、網路搜尋、影像設計、Scratch、micro:bit，到 AI 素養、媒體識讀、生成式 AI 創作與專題實作。
 
 ## 快速入口
 
@@ -67,8 +67,9 @@ IT Cockpit 是一套為國小資訊科技課程設計的互動式教學入口。
 [Scratch 遊戲](https://cagoooo.github.io/it-cockpit/scratch-game/) ·
 [Inkscape 向量繪圖](https://cagoooo.github.io/it-cockpit/inkscape-vector-art/) ·
 [micro:bit MakeCode](https://cagoooo.github.io/it-cockpit/microbit-makecode/) ·
-Tinkercad 3D 列印（規劃中） ·
-[演算法挑戰](https://cagoooo.github.io/it-cockpit/algorithm/)
+[Tinkercad 3D 列印](https://cagoooo.github.io/it-cockpit/tinkercad-3d-print/) ·
+[演算法挑戰](https://cagoooo.github.io/it-cockpit/algorithm/) ·
+[數位探險安全基地](https://cagoooo.github.io/it-cockpit/ai-digital-safety/)
 
 ### 六年級｜AI 創作、媒體識讀與專題
 
@@ -92,6 +93,10 @@ Tinkercad 3D 列印（規劃中） ·
 [網路守門員特訓營](https://cagoooo.github.io/it-cockpit/net-guardians/) ·
 [球迷偵探社：AI 時代，你還相信什麼？](https://cagoooo.github.io/it-cockpit/sports-fan-media/) ·
 [AI 小機長：安全又負責任地使用生成式 AI](https://cagoooo.github.io/it-cockpit/ai-copilot-captain/)
+
+### 國中專區
+
+[黃仁勳風暴：台灣為什麼跟著震？](https://cagoooo.github.io/it-cockpit/jensen-huang-taiwan/)
 
 ### 教師研習
 
