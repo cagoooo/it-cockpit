@@ -291,6 +291,10 @@ body.slides-fullscreen .site-header,body.slides-fullscreen .float-tools,body.sli
 .draw-toolbar .draw-clear{background:var(--panel);border:2px solid var(--c1);color:#e03131;padding:5px 12px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.85rem;border-radius:14px}
 @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
 .pulse{animation:pop .5s ease-in-out}
+  /* 手機版：內容不要比螢幕寬，不然右下角的工具鈕會被擠到畫面外 */
+  @media (max-width:820px){
+    .card-grid{grid-template-columns:minmax(0,1fr)}
+  }
 </style>
 <script>
   // Akai 排行榜流量歸因 beacon (toolId 81 stage="net-guardians")
@@ -824,6 +828,7 @@ body.slides-fullscreen .site-header,body.slides-fullscreen .float-tools,body.sli
   <button class="float-btn green" onclick="toggleDraw()" title="畫筆標註" id="drawToggleBtn">✏️</button>
   <button class="float-btn purple" onclick="goTop()" title="回頂部">⬆️</button>
 </div>
+<script src="../assets/float-tools.js"></script>
 
 <div class="float-panel" id="panel-lottery">
   <h4>🎲 隨機抽號 <button class="close" onclick="togglePanel('lottery')">✕</button></h4>

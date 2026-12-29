@@ -187,6 +187,7 @@
   .tool-panel{position:fixed;right:84px;z-index:401;width:250px;background:var(--surface);border:2px solid var(--c1);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-px);display:none}
   .tool-panel.show{display:block}
   #panel-lottery{bottom:18px}#panel-timer{bottom:80px}
+  #panel-timer .btn-primary{white-space:nowrap} /* 「開始」不要折成直的 */
   .tool-panel h4{margin:0 0 10px;font-size:1rem;display:flex;justify-content:space-between}
   .tool-panel h4 .close{cursor:pointer;color:var(--muted)}
   .btn-primary{background:var(--c1);color:#190a2a;border:none;padding:8px 12px;border-radius:9px;font-family:inherit;font-weight:800;cursor:pointer;font-size:.95rem}
@@ -206,7 +207,7 @@
     .steps3,.nb-grid{grid-template-columns:1fr}
     .lab-choices{grid-template-columns:1fr}
     .progress-wrap{display:none}.hero h1{font-size:1.9rem}
-    .tool-panel{right:18px}#panel-timer{bottom:80px}
+    .tool-panel{right:18px}#panel-lottery,#panel-timer{bottom:80px}
   }
 
   /* 手機版：浮動工具收成一顆，點了才展開；電腦版維持原本一排 */

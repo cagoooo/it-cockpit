@@ -675,6 +675,11 @@ body.slides-fullscreen .draw-toolbar{display:none !important}
   .mode-btn{flex:1;text-align:center;font-size:.8rem;padding:6px 8px}
   .sb-timeline{flex-direction:column;align-items:center}
 }
+  /* 手機版：內容不要比螢幕寬，不然右下角的工具鈕會被擠到畫面外 */
+  @media (max-width:820px){
+    .steps-list li{display:block;position:relative;padding-left:48px;overflow-wrap:anywhere}
+    .steps-list li>.step-num{position:absolute;left:0}
+  }
 </style>
 <script>
   // ─────────────────────────────────────────────────────────────
@@ -1241,6 +1246,7 @@ body.slides-fullscreen .draw-toolbar{display:none !important}
   <button class="float-btn blue" id="btnDraw" title="畫筆" onclick="toggleDraw()">✏️</button>
   <button class="float-btn purple" id="btnTop" title="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
 </div>
+<script src="../assets/float-tools.js"></script>
 
 <!-- 抽號碼面板 -->
 <div class="tool-panel" id="lotteryPanel">

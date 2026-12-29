@@ -647,6 +647,10 @@ body.slides-fullscreen .draw-toolbar{display:none !important}
   .float-tools{right:10px;bottom:10px}
   .tool-panel{right:10px;bottom:64px;width:calc(100% - 20px);max-width:280px}
 }
+  /* 手機版：內容不要比螢幕寬，不然右下角的工具鈕會被擠到畫面外 */
+  @media (max-width:820px){
+    .riso-table{display:block;overflow-x:auto}
+  }
 </style>
 <script>
   // ─────────────────────────────────────────────────────────────
@@ -1325,6 +1329,7 @@ body.slides-fullscreen .draw-toolbar{display:none !important}
   <button class="float-btn" onclick="toggleDraw()" title="畫筆標註" id="drawToggleBtn">✏️</button>
   <button class="float-btn" onclick="goTop()" title="回頂部">▲</button>
 </div>
+<script src="../assets/float-tools.js"></script>
 
 <div class="tool-panel" id="panel-lottery">
   <h4>🎲 隨機抽號 <span class="close" onclick="togglePanel('lottery')">✕</span></h4>
