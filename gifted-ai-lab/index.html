@@ -286,6 +286,10 @@
     .course-layout { display:block; padding:0; }
     .panel { break-inside:avoid; }
   }
+  /* 手機版：頁首跟著內容捲走，不要黏在上面擋住畫面 */
+  @media screen and (max-width:820px), screen and (max-height:500px) and (hover:none){
+    .topbar{position:relative;top:auto}
+  }
 </style>
 <script src="../assets/webp-fallback.js" defer></script>
 </head>
