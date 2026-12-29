@@ -233,6 +233,29 @@ a{color:var(--c1)}
 .project-section::before{top:-7px;left:-7px}
 .project-section::after{bottom:-7px;right:-7px}
 
+/* ============ 資訊圖表 ============ */
+.info-section{margin-bottom:48px}
+.info-section h3{
+  font-family:'Orbitron',monospace;font-size:.95rem;color:var(--c1);
+  margin-bottom:16px;letter-spacing:.2em;
+}
+.info-wrap{background:var(--surface);border:3px solid var(--c1);box-shadow:6px 6px 0 #000}
+.info-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.info-scroll a{display:block}
+.info-scroll img{display:block;width:100%;height:auto}
+.info-meta{
+  background:var(--panel);border-top:2px solid var(--c1);
+  padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.info-meta span{font-size:.9rem;color:var(--dim)}
+.info-meta .home-btn{margin-left:auto}
+.info-swipe{display:none}
+@media(max-width:720px){
+  .info-scroll a{width:1180px}
+  .info-swipe{display:inline}
+  .info-meta .home-btn{margin-left:0}
+}
+
 /* ============ 自學影片 (YouTube 嵌入) ============ */
 .nlm-video-section{max-width:1400px;margin:0 auto 48px;padding:0}
 .nlm-video-section h3{
@@ -886,6 +909,22 @@ body.slides-fullscreen .draw-toolbar{display:none!important}
       </div>
     </section>
 
+    <!-- 資訊圖表 -->
+    <section class="info-section" id="infographic">
+      <h3>🗺️ INFOGRAPHIC / 一張圖複習</h3>
+      <div class="info-wrap">
+        <div class="info-scroll">
+          <a href="./assets/infographic.webp" target="_blank" rel="noopener" aria-label="開啟資訊圖表原尺寸大圖">
+            <img src="./assets/infographic-1600.webp" srcset="./assets/infographic-1600.webp 1600w, ./assets/infographic.webp 2752w" sizes="(max-width:720px) 1180px, 92vw" width="2752" height="1536" loading="lazy" decoding="async" alt="Tinkercad 3D 列印大冒險資訊圖表：建模基礎（X、Y、Z 軸、實體與孔洞、視角立方體）、超強工具（對齊、群組、Shift 鍵）、讓印表機看懂作品（STL 檔、切片軟體、支撐材與底板）、除錯秘笈（開啟支撐、按 D 鍵貼地、防止模型脫落）">
+          </a>
+        </div>
+        <div class="info-meta">
+          <span><span class="info-swipe">👈 左右滑動看整張圖，</span>💡 點圖片可以看原尺寸大圖</span>
+          <a href="./assets/infographic.webp" target="_blank" rel="noopener" class="home-btn">🔍 開啟大圖</a>
+        </div>
+      </div>
+    </section>
+
     <!-- 學生自學影片 -->
     <section class="nlm-video-section">
       <h3>▶ SELF-STUDY VIDEO / AI 自學影片</h3>
@@ -895,7 +934,6 @@ body.slides-fullscreen .draw-toolbar{display:none!important}
           <div class="video-no-id" id="video-placeholder">
             <a href="https://www.youtube.com/watch?v=kWDSBXyu7ro" target="_blank" rel="noopener noreferrer">▶ 到 YouTube 觀看自學影片</a>
           </div>
-        </div>
         </div>
         <div class="video-meta">
           <span class="nlm-badge">🤖 NotebookLM AI 生成</span>
