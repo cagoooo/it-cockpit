@@ -1123,12 +1123,13 @@ body.teacher-mode .teacher-only{display:block}
 </footer>
 
 <!-- ═══════════════ FLOATING TOOLS ═══════════════ -->
-<div id="float-tools">
+<div id="float-tools" class="float-tools">
   <button class="float-btn yellow" onclick="togglePanel('lottery')" title="隨機抽號">🎲</button>
   <button class="float-btn" onclick="togglePanel('timer')" title="計時器">⏱️</button>
   <button class="float-btn pink" onclick="toggleDraw()" title="畫筆標註" id="drawToggleBtn">✏️</button>
   <button class="float-btn purple" onclick="goTopAction()" title="回頂端" id="goTopBtn" style="display:flex;position:static;width:48px;height:48px">⬆</button>
 </div>
+<script src="../assets/float-tools.js?v=2"></script>
 
 <!-- Lottery Panel -->
 <div class="tool-panel" id="panel-lottery">

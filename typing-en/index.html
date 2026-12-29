@@ -493,6 +493,14 @@ footer a:hover{text-decoration:underline}
   margin-bottom:4px;font-family:'Noto Sans TC',sans-serif}
 .lecture-cta .cta-sub{display:block;font-size:.85rem;opacity:.9;line-height:1.5;
   font-family:'Noto Sans TC',sans-serif}
+  /* 手機版：內容不要比螢幕寬，不然右下角的工具鈕會被擠到畫面外 */
+  @media (max-width:820px){
+    .wpm-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:480px){
+    .wpm-stat{padding:10px 4px}
+    .wpm-stat .value{font-size:clamp(.75rem,4.2vw,1.5rem)}
+  }
 </style>
 <script>
   // ─────────────────────────────────────────────────────────────
@@ -1262,12 +1270,13 @@ footer a:hover{text-decoration:underline}
 </main>
 
 <!-- Floating tools -->
-<div id="float-tools">
+<div id="float-tools" class="float-tools">
   <button class="float-btn" onclick="togglePanel('lottery')" title="抽籤">🎲</button>
   <button class="float-btn green" onclick="togglePanel('timer')" title="計時">⏱️</button>
   <button class="float-btn pink" onclick="toggleDraw()" title="畫筆標註" id="drawToggleBtn">✏️</button>
   <button class="float-btn cyan" onclick="goTop()" title="回頂">⬆</button>
 </div>
+<script src="../assets/float-tools.js?v=2"></script>
 
 <!-- 畫筆 canvas + 工具列 -->
 <canvas id="drawCanvas"></canvas>

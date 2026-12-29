@@ -1538,12 +1538,13 @@ footer a:hover{color:var(--c2);}
 <!-- ═══════════════════════════════════════════════════════════════
      浮動工具面板
      ═══════════════════════════════════════════════════════════════ -->
-<div id="float-tools">
+<div id="float-tools" class="float-tools">
   <button class="float-btn" onclick="togglePanel('lottery')" title="抽籤器">🎲</button>
   <button class="float-btn blue" onclick="togglePanel('timer')" title="計時器">⏱️</button>
   <button class="float-btn pink" onclick="toggleDraw()" id="drawToggleBtn" title="畫筆標註">✏️</button>
   <button class="float-btn purple" onclick="goTop()" title="回到頂部">⬆️</button>
 </div>
+<script src="../assets/float-tools.js?v=2"></script>
 
 <div class="tool-panel" id="panel-lottery">
   <h4>🎲 隨機抽號 <span class="close" onclick="togglePanel('lottery')">✕</span></h4>
