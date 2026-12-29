@@ -25,7 +25,7 @@ except ImportError as exc:  # pragma: no cover - clear CLI error path
 ROOT = Path(__file__).resolve().parents[1]
 TEXT_EXTENSIONS = {'.html', '.css', '.js', '.mjs'}
 SOURCE_EXTENSIONS = {'.jpg', '.jpeg', '.png'}
-EXCLUDED_DIRS = {'.git', 'node_modules', 'vendor'}
+EXCLUDED_DIRS = {'.git', 'node_modules', 'vendor', '_原始素材'}
 EXCLUDED_FILE_MARKERS = ('favicon', 'apple-touch-icon', 'og-image')
 EXCLUDED_STEM_RE = re.compile(r'(?:^|[-_])og(?:$|[-_])', re.IGNORECASE)
 IMAGE_REFERENCE_RE = re.compile(
