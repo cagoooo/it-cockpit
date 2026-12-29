@@ -898,7 +898,7 @@ body.slides-fullscreen .draw-toolbar{display:none!important}
     <!-- 授課簡報播放器 -->
     <section class="slide-player" id="slides-area">
       <div class="slide-player-main" ondblclick="openSlideFullscreen()">
-        <img id="slide-current" src="./assets/slide_01.webp" alt="授課簡報第 1 頁" decoding="async">
+        <img id="slide-current" src="./assets/slide_01.webp?v=2" alt="授課簡報第 1 頁" decoding="async">
         <button class="slide-nav-btn prev" onclick="slideNav(-1)" aria-label="上一頁">‹</button>
         <button class="slide-nav-btn next" onclick="slideNav(1)" aria-label="下一頁">›</button>
         <button class="slide-fs-btn" onclick="openSlideFullscreen()">⛶ 全螢幕簡報</button>
@@ -1096,7 +1096,7 @@ body.slides-fullscreen .draw-toolbar{display:none!important}
   // 簡報清單 (13張)
   const SLIDE_LIST = [];
   for(let i=1; i<=13; i++){
-    SLIDE_LIST.push(`./assets/slide_${String(i).padStart(2, '0')}.webp`);
+    SLIDE_LIST.push(`./assets/slide_${String(i).padStart(2, '0')}.webp?v=2`);
   }
   let currentSlideIdx = 0;
 
