@@ -562,6 +562,15 @@
     .site-header{position:relative;top:auto}
     .level-section{scroll-margin-top:16px}
   }
+  /* 窄手機：工具視窗移到右下角按鈕的上方，寬度跟著螢幕走，左邊才不會被切掉 */
+  @media screen and (max-width:430px){
+    .tool-panel{left:14px;right:14px;bottom:154px;width:auto;max-width:320px;margin-left:auto;
+      max-height:calc(100vh - 164px);max-height:calc(100dvh - 164px);overflow-y:auto}
+  }
+  /* 手機橫放：畫面很矮，視窗貼齊下緣，放不下就在視窗裡捲動，關閉鈕才不會跑到畫面外 */
+  @media screen and (max-height:500px) and (hover:none) and (orientation:landscape){
+    .tool-panel{bottom:8px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto}
+  }
   </style>
 <script src="../assets/slide-thumbs.js"></script>
 <script src="../assets/webp-fallback.js" defer></script>
